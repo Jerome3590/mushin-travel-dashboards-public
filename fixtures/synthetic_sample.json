@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "scenario": "trip_preview_manifest",
+  "records": [
+    {
+      "record_id": "SYN-TRP-001",
+      "stop_label": "Harbor Overlook",
+      "trip_kind": "onlocation",
+      "photo_count": 12,
+      "has_gps": true
+    },
+    {
+      "record_id": "SYN-TRP-002",
+      "stop_label": "Old Town Square",
+      "trip_kind": "routed",
+      "photo_count": 8,
+      "has_gps": true
+    },
+    {
+      "record_id": "SYN-TRP-003",
+      "stop_label": "Museum Interior",
+      "trip_kind": "routed",
+      "photo_count": 4,
+      "has_gps": false
+    }
+  ]
+}
