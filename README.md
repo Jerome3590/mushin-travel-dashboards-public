@@ -20,44 +20,9 @@ This serverless platform converts geotagged photo batches (or `.zip` archives) i
 
 ## 2. High-Level Architecture & User Workflow Diagram
 
-```mermaid
-%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
-flowchart TD
-  subgraph P1["1. Discovery & Navigation"]
-    A1["Unified 9-Item Banner\nOverview to About & FAQ"] --> A2["Instant Overview Reset\nChronological scroll-spy"]
-    A2 --> A3["How to Order Unlocks\nStart With Your Role"]
-  end
+![Mushin Travel Dashboards Architecture & Workflow](docs/architecture.svg)
 
-  subgraph P2["2. Dual Intake (7 Steps)"]
-    A3 --> B1["Direct Website Path\nFree Preview -> Stripe"]
-    A3 --> B2["Marketplace Buyer Path\nOrder # -> Upload"]
-    B1 --> B3["Client EXIF Pre-Scan\nGPS & time check"]
-    B2 --> B3
-    B3 --> B4["Trip Mode Gate\nPhase 0 vs. Multi-Place"]
-    B4 --> B5["Phone Batches or .zip\n+ fixes + passcode"]
-  end
-
-  subgraph P3["3. Private Fulfillment Core"]
-    B5 --> C1["Media & Route Builder\nWebhooks · video · ops"]
-  end
-
-  subgraph P4["4. Delivery & Lifecycle"]
-    C1 --> D1["Unlisted Route Map\nStatic CDN · themes"]
-    C1 --> D2["Optional Passcode &\nMulti-year hosting"]
-    C1 --> D3["5-Stage Live Status\nUpload Needed -> Ready"]
-  end
-
-  subgraph P5["5. Consulting & QA"]
-    A1 -. "After divider" .-> E1["Travel Planning\nSeparate email quote"]
-    D1 --> E2["OpenAPI Validation\n+ pytest hygiene gate"]
-  end
-
-  style P1 fill:#eef4ff,stroke:#3b5b92
-  style P2 fill:#fff6ea,stroke:#c27803
-  style P3 fill:#f3f4f6,stroke:#6b7280,stroke-dasharray: 5 5
-  style P4 fill:#eefaf4,stroke:#2e7d5b
-  style P5 fill:#f5efff,stroke:#6b3fa0
-```
+*Diagram source:* [`docs/architecture.d2`](docs/architecture.d2) (compiled with D2 `v0.9.0`).
 
 *Encapsulated private component:* **Automated Media & Route Builder** (proprietary fulfillment orchestration, payment webhook automation, route enrichment, narrated video reel rendering, Seller Admin portal, deployment IaC, and customer media storage).
 

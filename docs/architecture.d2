@@ -1,0 +1,111 @@
+direction: down
+
+classes: {
+  box: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#94a3b8"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#0f172a"
+      font-size: 15
+    }
+  }
+}
+
+p1: "1. Discovery & Navigation" {
+  style: {
+    fill: "#eef4ff"
+    stroke: "#3b5b92"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  a1: "Unified 9-Item Banner\nOverview to About & FAQ" {class: box}
+  a2: "Instant Overview Reset\nChronological scroll-spy" {class: box}
+  a3: "How to Order Unlocks\nStart With Your Role" {class: box}
+  a1 -> a2 -> a3
+}
+
+p2: "2. Dual Intake (7 Steps)" {
+  style: {
+    fill: "#fff6ea"
+    stroke: "#c27803"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  b1: "Direct Website Path\nFree Preview → Stripe" {class: box}
+  b2: "Marketplace Buyer Path\nOrder # → Upload" {class: box}
+  b3: "Client EXIF Pre-Scan\nGPS & time check" {class: box}
+  b4: "Trip Mode Gate\nPhase 0 vs. Multi-Place" {class: box}
+  b5: "Phone Batches or .zip\n+ fixes + passcode" {class: box}
+  b1 -> b3
+  b2 -> b3
+  b3 -> b4 -> b5
+}
+
+p3: "3. Private Fulfillment Core (Black Box)" {
+  style: {
+    fill: "#f3f4f6"
+    stroke: "#6b7280"
+    stroke-width: 2
+    stroke-dash: 5
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  c1: "Media & Route Builder\nWebhooks · video · ops" {class: box}
+}
+
+p4: "4. Delivery & Lifecycle" {
+  style: {
+    fill: "#eefaf4"
+    stroke: "#2e7d5b"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  d1: "Unlisted Route Map\nStatic CDN · themes" {class: box}
+  d2: "Optional Passcode &\nMulti-year hosting" {class: box}
+  d3: "5-Stage Live Status\nUpload Needed → Ready" {class: box}
+}
+
+p5: "5. Consulting & QA" {
+  style: {
+    fill: "#f5efff"
+    stroke: "#6b3fa0"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f172a"
+    font-size: 16
+    bold: true
+  }
+  label.near: outside-top-left
+  e1: "Travel Planning\nSeparate email quote" {class: box}
+  e2: "OpenAPI Validation\n+ pytest hygiene gate" {class: box}
+}
+
+p1.a3 -> p2.b1
+p1.a3 -> p2.b2
+p2.b5 -> p3.c1
+p3.c1 -> p4.d1
+p3.c1 -> p4.d2
+p3.c1 -> p4.d3
+p1.a1 -> p5.e1: "After divider" {
+  style: {
+    stroke-dash: 4
+  }
+}
+p4.d1 -> p5.e2
