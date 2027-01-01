@@ -72,7 +72,24 @@ flowchart TD
 
 ---
 
-## 4. 60–90 Second Demo Walkthrough (Synthetic Data)
+## 4. Training Tutorials, Video Walkthroughs & Live Demos
+
+All links below are **public, live-verified (`HTTP 200`)** customer-facing guides and reference dashboards (private NotebookLM/Drive recordings and internal ops docs remain excluded):
+
+| Category | Resource | Live Link |
+| :--- | :--- | :--- |
+| **Live Site & Intake** | Customer Landing Page & Upload Studio | [mushinsolutions.com/etsyIO/](https://mushinsolutions.com/etsyIO/) · [Upload Studio](https://mushinsolutions.com/etsyIO/upload.html) |
+| **Video Tutorials** | Product Overview Walkthrough | [product-overview.mp4](https://mushinsolutions.com/etsyIO/product-overview.mp4) |
+| **Video Tutorials** | Upload Form Walkthrough | [user_upload_form.mp4](https://mushinsolutions.com/etsyIO/user_upload_form.mp4) |
+| **Video Tutorials** | One-Place (Phase 0) Video Guide | [guide-phase0.mp4](https://mushinsolutions.com/etsyIO/guide-phase0.mp4) |
+| **Video Tutorials** | Multi-Place Route Video Guide | [guide-multiphase.mp4](https://mushinsolutions.com/etsyIO/guide-multiphase.mp4) |
+| **Interactive Guides** | 6-Chapter Upload Guide (HUD) | [customer-upload-guide.html](https://mushinsolutions.com/etsyIO/customer-upload-guide.html) |
+| **Interactive Guides** | Phase 0 & Multi-Place Guides | [guide-phase0.html](https://mushinsolutions.com/etsyIO/guide-phase0.html) · [guide-multiphase.html](https://mushinsolutions.com/etsyIO/guide-multiphase.html) |
+| **Printable & Templates** | User Guide PDF & Sample Filled Forms | [user_guide.pdf](https://mushinsolutions.com/etsyIO/user_guide.pdf) · [sample-forms.html](https://mushinsolutions.com/etsyIO/sample-forms.html) |
+| **Visual Infographics** | Upload Steps, No-GPS Photos & Zip Guide | [infographic-upload.html](https://mushinsolutions.com/etsyIO/infographic-upload.html) · [infographic-no-gps.html](https://mushinsolutions.com/etsyIO/infographic-no-gps.html) · [zipping-photos-guide.html](https://mushinsolutions.com/etsyIO/zipping-photos-guide.html) |
+| **Live Reference Maps** | HIMSS24 APAC Seoul (4-Way Matrix) | [Phase 0 + story](https://mushinsolutions.com/trips/soul-korea-himss-phase0/) · [Phase 0 + no story](https://mushinsolutions.com/trips/soul-korea-himss-phase0-plain/) · [Multiphase + story](https://mushinsolutions.com/trips/soul-korea-himss/) · [Multiphase + no story](https://mushinsolutions.com/trips/soul-korea-himss-tables/) |
+
+### Synthetic Sandbox Demo (60–90s CLI Walkthrough)
 
 1. Run `python examples/sandbox_demo.py` to inspect a synthetic multi-path trip preview manifest (`fixtures/synthetic_sample.json`).
 2. Compare the **Direct Website** (`preview_stripe`, `onlocation` Phase 0) vs. **Marketplace Buyer** (`marketplace_order`, `routed` multi-place) intake records, including EXIF GPS status and non-GPS placement flags.
