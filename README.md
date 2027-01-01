@@ -21,34 +21,35 @@ This serverless platform converts geotagged photo batches (or `.zip` archives) i
 ## 2. High-Level Architecture & User Workflow Diagram
 
 ```mermaid
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
 flowchart TD
-  subgraph P1["1 · Guided Discovery & Progressive Disclosure"]
-    A1["Unified 9-Item Top Banner<br/>(Overview → Use Cases → Packages →<br/>How to order → Photos → Privacy → About & FAQ)"] --> A2["Instant Reset Overview /<br/>Chronological Section Navigation"]
-    A2 --> A3["How to Order Unlocks<br/>Start With Your Role<br/>(Direct Preview · Marketplace · Privacy)"]
+  subgraph P1["1. Discovery & Navigation"]
+    A1["Unified 9-Item Banner\nOverview to About & FAQ"] --> A2["Instant Overview Reset\nChronological scroll-spy"]
+    A2 --> A3["How to Order Unlocks\nStart With Your Role"]
   end
 
-  subgraph P2["2 · Dual Checkout & Intake Studio (7 Steps)"]
-    A3 --> B1["Direct Website Path<br/>(Free Watermarked Preview → Stripe)"]
-    A3 --> B2["Marketplace Buyer Path<br/>(Order # Pre-Filled → Upload)"]
-    B1 --> B3["Client-Side EXIF Pre-Scan<br/>(GPS & Timestamp Validation)"]
+  subgraph P2["2. Dual Intake (7 Steps)"]
+    A3 --> B1["Direct Website Path\nFree Preview -> Stripe"]
+    A3 --> B2["Marketplace Buyer Path\nOrder # -> Upload"]
+    B1 --> B3["Client EXIF Pre-Scan\nGPS & time check"]
     B2 --> B3
-    B3 --> B4["Trip Mode Gate<br/>(One-Place Phase 0 vs. Multi-Place)"]
-    B4 --> B5["Phone Photo Batches or .zip<br/>+ Non-GPS Placement Fixes + Passcode"]
+    B3 --> B4["Trip Mode Gate\nPhase 0 vs. Multi-Place"]
+    B4 --> B5["Phone Batches or .zip\n+ fixes + passcode"]
   end
 
-  subgraph P3["3 · Black-Box Fulfillment Core (Private Repo)"]
-    B5 --> C1["Proprietary Media & Route Builder<br/>Payment Webhooks · Route Enrichment ·<br/>Video Reel Rendering · Seller Admin Ops"]
+  subgraph P3["3. Private Fulfillment Core"]
+    B5 --> C1["Media & Route Builder\nWebhooks · video · ops"]
   end
 
-  subgraph P4["4 · Static Delivery & Lifecycle"]
-    C1 --> D1["Unlisted Interactive Route Map<br/>(Static CDN · Light/Dark Theme)"]
-    C1 --> D2["Optional Passcode Gate &<br/>Multi-Year Hosting Term"]
-    C1 --> D3["Live 5-Stage Status Tracking<br/>(Upload Needed → Ready)"]
+  subgraph P4["4. Delivery & Lifecycle"]
+    C1 --> D1["Unlisted Route Map\nStatic CDN · themes"]
+    C1 --> D2["Optional Passcode &\nMulti-year hosting"]
+    C1 --> D3["5-Stage Live Status\nUpload Needed -> Ready"]
   end
 
-  subgraph P5["5 · Separate Consulting & Governance"]
-    A1 -. "Separated behind divider" .-> E1["Future-Trip Planning Service<br/>(Email Quote · Separate Module)"]
-    D1 --> E2["OpenAPI Contract Validation<br/>+ Hygiene Gate (pytest)"]
+  subgraph P5["5. Consulting & QA"]
+    A1 -. "After divider" .-> E1["Travel Planning\nSeparate email quote"]
+    D1 --> E2["OpenAPI Validation\n+ pytest hygiene gate"]
   end
 
   style P1 fill:#eef4ff,stroke:#3b5b92
