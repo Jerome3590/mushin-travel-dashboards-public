@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: "Interactive Travel Dashboards SaaS — Public Showcase API Contract"
+  title: "Interactive Travel Dashboards SaaS — Public API Contract"
   version: "1.0.0"
   description: >
     Sanitized input/output contract only. Internal transformations and scoring
