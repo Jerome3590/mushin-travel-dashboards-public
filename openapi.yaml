@@ -1,17 +1,19 @@
 openapi: 3.1.0
 info:
-  title: "Interactive Travel Dashboards SaaS — Public API Contract"
+  title: "Interactive Travel Dashboards SaaS API Contract"
   version: "1.0.0"
   description: >
-    Sanitized input/output contract only. Internal transformations and scoring
-    mechanisms remain encapsulated in the private core repository.
+    Sanitized input/output contract covering dual-path trip intake (Direct Free
+    Preview -> Stripe and Marketplace Order #), Phase 0 vs. Multi-Place trips,
+    and 5-stage build status. Payment webhooks, media processing, route enrichment,
+    and deployment IaC remain encapsulated in the private core repository.
 servers:
   - url: "https://sandbox.example.invalid"
     description: "Synthetic-only placeholder server (no production endpoints published)"
 paths:
   /v1/trips/preview-manifest:
     post:
-      summary: "Validate and return a synthetic trip preview manifest contract."
+      summary: "Validate and return a synthetic trip intake and delivery manifest."
       parameters:
         - name: X-API-Key
           in: header
@@ -25,10 +27,24 @@ paths:
           application/json:
             schema:
               type: object
-            example: {"trip_kind": "onlocation", "photo_count": 24}
+              required: [checkout_path, trip_kind, upload_source]
+              properties:
+                checkout_path:
+                  type: string
+                  enum: [preview_stripe, marketplace_order]
+                trip_kind:
+                  type: string
+                  enum: [onlocation, routed]
+                upload_source:
+                  type: string
+                  enum: [phone_batches, zip_archive]
+                passcode_enabled:
+                  type: boolean
+                  default: false
+            example: {"checkout_path": "preview_stripe", "trip_kind": "routed", "upload_source": "phone_batches", "passcode_enabled": true}
       responses:
         "200":
-          description: "Sanitized synthetic contract response"
+          description: "Sanitized synthetic trip manifest response"
           headers:
             X-RateLimit-Remaining:
               schema:
@@ -48,10 +64,48 @@ paths:
                     enum: [true]
                   scenario:
                     type: string
-                    example: "trip_preview_manifest"
+                    example: "dual_path_trip_manifest"
                   records:
                     type: array
                     items:
                       type: object
+                      required: [record_id, stop_label, checkout_path, trip_kind, upload_source, exif_summary, delivery_state]
+                      properties:
+                        record_id:
+                          type: string
+                          example: "SYN-TRP-001"
+                        stop_label:
+                          type: string
+                          example: "Harbor Overlook"
+                        checkout_path:
+                          type: string
+                          enum: [preview_stripe, marketplace_order]
+                        trip_kind:
+                          type: string
+                          enum: [onlocation, routed]
+                        upload_source:
+                          type: string
+                          enum: [phone_batches, zip_archive]
+                        exif_summary:
+                          type: object
+                          required: [photo_count, gps_matched, manual_placements]
+                          properties:
+                            photo_count:
+                              type: integer
+                            gps_matched:
+                              type: integer
+                            manual_placements:
+                              type: integer
+                        delivery_state:
+                          type: object
+                          required: [pipeline_stage, hosting_years, passcode_enabled]
+                          properties:
+                            pipeline_stage:
+                              type: string
+                              enum: [upload_needed, upload_received, processing, quality_review, ready]
+                            hosting_years:
+                              type: integer
+                            passcode_enabled:
+                              type: boolean
         "429":
           description: "Rate limit exceeded"

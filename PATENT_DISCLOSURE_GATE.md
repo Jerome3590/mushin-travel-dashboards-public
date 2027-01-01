@@ -1,18 +1,22 @@
 # Patent & Public Disclosure Gate — `mushin-travel-dashboards-public`
 
-**Current visibility posture:** **PUBLIC REPOSITORY** (signed off **2027-01-01**; strict black-box boundary enforced on all future PRs).
+**Current visibility posture:** **PUBLIC REPOSITORY** (updated **2027-01-01** to diagram publicly visible UX workflows and dual-path intake while keeping fulfillment, webhooks, and infrastructure strictly encapsulated).
 
-**Status note:** Signed off for public repository rollout on 2027-01-01 (proprietary fulfillment, payment webhooks, and automation remain in the private core repository).
+## Publicly Documented (User-Facing UX & Contracts)
 
-## Encapsulated Black Box (Must Remain Private)
+- Unified 9-item chronological navigation banner and progressive disclosure workflow
+- Dual checkout/intake paths (**Direct Free Preview → Stripe** vs. **Marketplace Order #**), **One-Place (Phase 0)** vs. **Multi-Place**, and **Phone Photo Batches** vs. **`.zip`**
+- Sanitized `/v1/trips/preview-manifest` OpenAPI contract and 100% synthetic fixture
 
-- **Automated Media & Route Builder (proprietary fulfillment and orchestration pipeline)**
-- Production infrastructure-as-code, credentials, deployment endpoints, and raw/production datasets live exclusively in the private core repository.
+## Encapsulated Private Core (Must Remain Private)
+
+- **Automated Media & Route Builder** (fulfillment orchestration, payment webhook automation, route enrichment, video reel rendering)
+- Seller Admin dashboard source, presigned upload Lambda handlers, deployment IaC, credentials, and customer uploads/passcodes
 
 ## Pre-Merge Sign-Off Checklist (Required for Every Future PR)
 
-- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and any demo description do **not** disclose *how* the novel technical mechanism works (protecting U.S. disclosure clocks and foreign filing rights).
-- [x] Confirmed any novel step is abstracted into a labeled black box inside the private core repository.
+- [x] Verified that `README.md`, `openapi.yaml`, diagrams, and fixtures do **not** disclose backend automation, webhook logic, private endpoints, or customer trips.
+- [x] Confirmed fulfillment and infrastructure internals remain encapsulated inside the private core repository.
 - [x] Verified `python scripts/hygiene_scan.py` exited `0` with zero findings.
 - [x] Verified `pytest -q` passed on synthetic fixtures.
-- [x] Completed manual fresh-eye check on `git log --stat` before initial public rollout (inspect any newly added screenshots/recordings for background file paths, env vars, or private URLs).
+- [x] Completed manual fresh-eye check on `git log --stat` and any newly added screenshots/recordings.

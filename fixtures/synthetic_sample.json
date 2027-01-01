@@ -1,28 +1,58 @@
 {
   "schema_version": "1.0.0",
   "synthetic": true,
-  "scenario": "trip_preview_manifest",
+  "scenario": "dual_path_trip_manifest",
   "records": [
     {
       "record_id": "SYN-TRP-001",
-      "stop_label": "Harbor Overlook",
+      "stop_label": "Harbor Overlook (Phase 0)",
+      "checkout_path": "preview_stripe",
       "trip_kind": "onlocation",
-      "photo_count": 12,
-      "has_gps": true
+      "upload_source": "phone_batches",
+      "exif_summary": {
+        "photo_count": 24,
+        "gps_matched": 22,
+        "manual_placements": 2
+      },
+      "delivery_state": {
+        "pipeline_stage": "quality_review",
+        "hosting_years": 5,
+        "passcode_enabled": true
+      }
     },
     {
       "record_id": "SYN-TRP-002",
-      "stop_label": "Old Town Square",
+      "stop_label": "Coastal Loop Route",
+      "checkout_path": "marketplace_order",
       "trip_kind": "routed",
-      "photo_count": 8,
-      "has_gps": true
+      "upload_source": "zip_archive",
+      "exif_summary": {
+        "photo_count": 148,
+        "gps_matched": 141,
+        "manual_placements": 7
+      },
+      "delivery_state": {
+        "pipeline_stage": "ready",
+        "hosting_years": 1,
+        "passcode_enabled": false
+      }
     },
     {
       "record_id": "SYN-TRP-003",
-      "stop_label": "Museum Interior",
+      "stop_label": "Mountain Conference Week",
+      "checkout_path": "preview_stripe",
       "trip_kind": "routed",
-      "photo_count": 4,
-      "has_gps": false
+      "upload_source": "zip_archive",
+      "exif_summary": {
+        "photo_count": 64,
+        "gps_matched": 59,
+        "manual_placements": 5
+      },
+      "delivery_state": {
+        "pipeline_stage": "processing",
+        "hosting_years": 5,
+        "passcode_enabled": true
+      }
     }
   ]
 }

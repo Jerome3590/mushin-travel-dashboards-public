@@ -1,8 +1,7 @@
-"""Automated validation tests for the public repository repository."""
+"""Automated validation tests for the Interactive Travel Dashboards public repository."""
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 import sys
 import pytest
@@ -25,15 +24,23 @@ def test_synthetic_fixture_is_valid_and_marked_synthetic() -> None:
     resp = load_synthetic_response()
     assert resp["status"] == "ok"
     assert resp["synthetic"] is True
-    assert resp["record_count"] >= 2
-    assert len(resp["sample_records"]) >= 2
+    assert resp["record_count"] == 3
+
+
+def test_dual_path_and_trip_kind_coverage() -> None:
+    resp = load_synthetic_response()
+    assert set(resp["checkout_paths_covered"]) == {"preview_stripe", "marketplace_order"}
+    assert set(resp["trip_kinds_covered"]) == {"onlocation", "routed"}
+    for rec in resp["sample_records"]:
+        exif = rec["exif_summary"]
+        assert exif["gps_matched"] + exif["manual_placements"] == exif["photo_count"]
 
 
 def test_openapi_contract_parses_cleanly() -> None:
     spec = yaml.safe_load((ROOT / "openapi.yaml").read_text(encoding="utf-8"))
     assert str(spec["openapi"]).startswith("3.")
     assert spec["info"]["title"]
-    assert spec["paths"]
+    assert "/v1/trips/preview-manifest" in spec["paths"]
 
 
 def test_validate_required_fields_rejects_missing_keys() -> None:
